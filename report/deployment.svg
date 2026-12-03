@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 795" width="860" height="795">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#222222"/>
+    </marker>
+    <style>
+      .node-box { fill: #ffffff; stroke: #222222; stroke-width: 1.3; }
+      .env-box { fill: #f8f8f8; stroke: #333333; stroke-width: 1.1; }
+      .art-box { fill: #ffffff; stroke: #444444; stroke-width: 1; }
+      .edge { fill: none; stroke: #222222; stroke-width: 1.15; marker-end: url(#arrow); }
+      .edge-dash { fill: none; stroke: #444444; stroke-width: 1.1; stroke-dasharray: 5,3; marker-end: url(#arrow); }
+      .stereo { font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif; font-size: 10.5px; font-style: italic; fill: #333333; text-anchor: middle; }
+      .title { font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif; font-size: 12px; font-weight: bold; fill: #111111; text-anchor: middle; }
+      .title-left { font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif; font-size: 12px; font-weight: bold; fill: #111111; text-anchor: start; }
+      .stereo-left { font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif; font-size: 10.5px; font-style: italic; fill: #333333; text-anchor: start; }
+      .art-text { font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif; font-size: 10.5px; fill: #111111; text-anchor: middle; }
+      .lbl { font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif; font-size: 10px; fill: #222222; }
+      .lbl-c { font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif; font-size: 10px; fill: #222222; text-anchor: middle; }
+      .lbl-bg { fill: #ffffff; opacity: 0.95; }
+    </style>
+  </defs>
+
+  <!-- 1. DEVICE: Компьютер пользователя -->
+  <g id="pc">
+    <polygon points="270,22 280,12 600,12 590,22" fill="#efefef" stroke="#222222" stroke-width="1.2"/>
+    <polygon points="590,22 600,12 600,118 590,128" fill="#e2e2e2" stroke="#222222" stroke-width="1.2"/>
+    <rect x="270" y="22" width="320" height="106" class="node-box"/>
+    <text x="430" y="38" class="stereo">«device»</text>
+    <text x="430" y="53" class="title">Компьютер пользователя</text>
+
+    <rect x="298" y="62" width="264" height="56" class="env-box"/>
+    <text x="430" y="76" class="stereo">«executionEnvironment» Браузер</text>
+    <rect x="338" y="83" width="184" height="27" class="art-box"/>
+    <text x="430" y="100" class="art-text">Web Client (SPA)</text>
+  </g>
+
+  <!-- 2. DEVICE: helios.cs.ifmo.ru -->
+  <g id="helios">
+    <polygon points="55,188 67,176 847,176 835,188" fill="#efefef" stroke="#222222" stroke-width="1.3"/>
+    <polygon points="835,188 847,176 847,623 835,635" fill="#e2e2e2" stroke="#222222" stroke-width="1.3"/>
+    <rect x="55" y="188" width="780" height="447" class="node-box"/>
+    <!-- Right-aligned header above Consul where no incoming vertical arrows pass -->
+    <text x="580" y="206" class="stereo-left">«device»</text>
+    <text x="630" y="206" class="title-left">helios.cs.ifmo.ru (FreeBSD 14.5)</text>
+
+    <!-- Apache HTTP Server -->
+    <rect x="78" y="226" width="206" height="80" class="env-box"/>
+    <text x="181" y="240" class="stereo">«executionEnvironment»</text>
+    <text x="181" y="254" class="title">Apache HTTP Server (HTTPS)</text>
+    <rect x="90" y="262" width="182" height="35" class="art-box"/>
+    <text x="181" y="277" class="art-text">public_html/soa-lab3</text>
+    <text x="181" y="291" class="art-text">(HTML5, CSS3, Vanilla JS)</text>
+
+    <!-- HAProxy -->
+    <rect x="320" y="226" width="250" height="80" class="env-box"/>
+    <text x="445" y="240" class="stereo">«executionEnvironment»</text>
+    <text x="445" y="254" class="title">HAProxy 2.8 (HTTPS :21138)</text>
+    <rect x="332" y="262" width="226" height="35" class="art-box"/>
+    <text x="445" y="277" class="art-text">mode http, balance roundrobin</text>
+    <text x="445" y="291" class="art-text">Consul DNS SRV, Stats :21184</text>
+
+    <!-- Consul -->
+    <rect x="615" y="226" width="200" height="80" class="env-box"/>
+    <text x="715" y="240" class="stereo">«executionEnvironment»</text>
+    <text x="715" y="254" class="title">Consul 1.20.2</text>
+    <rect x="627" y="262" width="176" height="35" class="art-box"/>
+    <text x="715" y="277" class="art-text">Service Discovery &amp; Health</text>
+    <text x="715" y="291" class="art-text">HTTP :21500, DNS :21501</text>
+
+    <!-- WildFly 1 -->
+    <rect x="78" y="392" width="290" height="224" class="env-box"/>
+    <text x="223" y="408" class="stereo">«executionEnvironment»</text>
+    <text x="223" y="423" class="title">WildFly 26 (HTTPS :21038, Java EE 8)</text>
+
+    <rect x="94" y="434" width="258" height="46" class="art-box"/>
+    <text x="223" y="451" class="art-text" font-weight="bold">spacemarine-web.war (23 КБ)</text>
+    <text x="223" y="466" class="art-text">JAX-RS, CDI, /api/v1/health, @WebListener</text>
+
+    <!-- Arrow spacemarine-web -> spacemarine-ejb -->
+    <line x1="223" y1="480" x2="223" y2="522" class="edge"/>
+    <rect x="150" y="491" width="146" height="16" class="lbl-bg"/>
+    <text x="223" y="503" class="lbl-c">JNDI @Remote EJB</text>
+
+    <rect x="94" y="524" width="258" height="62" class="art-box"/>
+    <text x="223" y="541" class="art-text" font-weight="bold">spacemarine-ejb.jar</text>
+    <text x="223" y="556" class="art-text">@Stateless @Remote SpaceMarineEjbBean</text>
+    <text x="223" y="572" class="art-text">Пул: spacemarine-ejb-pool (JTA / JPA)</text>
+    <text x="223" y="604" class="lbl-c">PersistenceUnit: SpaceMarinePU</text>
+
+    <!-- Spring Boot #1 -->
+    <rect x="415" y="404" width="186" height="96" class="env-box"/>
+    <text x="508" y="420" class="stereo">«executionEnvironment»</text>
+    <text x="508" y="435" class="title">Spring Boot #1 (:21139)</text>
+    <rect x="427" y="444" width="162" height="44" class="art-box"/>
+    <text x="508" y="461" class="art-text" font-weight="bold">starship-service.jar</text>
+    <text x="508" y="477" class="art-text">/api/v1/starship, /actuator/health</text>
+
+    <!-- Spring Boot #2 -->
+    <rect x="629" y="404" width="186" height="96" class="env-box"/>
+    <text x="722" y="420" class="stereo">«executionEnvironment»</text>
+    <text x="722" y="435" class="title">Spring Boot #2 (:21140)</text>
+    <rect x="641" y="444" width="162" height="44" class="art-box"/>
+    <text x="722" y="461" class="art-text" font-weight="bold">starship-service.jar</text>
+    <text x="722" y="477" class="art-text">/api/v1/starship, /actuator/health</text>
+  </g>
+
+  <!-- 3. DEVICE: pg (PostgreSQL) -->
+  <g id="pg">
+    <polygon points="88,691 98,681 368,681 358,691" fill="#efefef" stroke="#222222" stroke-width="1.2"/>
+    <polygon points="358,691 368,681 368,769 358,779" fill="#e2e2e2" stroke="#222222" stroke-width="1.2"/>
+    <rect x="88" y="691" width="270" height="88" class="node-box"/>
+    <text x="223" y="707" class="stereo">«device»</text>
+    <text x="223" y="722" class="title">pg</text>
+    <rect x="106" y="729" width="234" height="40" rx="10" ry="10" class="env-box"/>
+    <text x="223" y="745" class="art-text" font-weight="bold">PostgreSQL :5432</text>
+    <text x="223" y="760" class="art-text">БД studs (Database per Service)</text>
+  </g>
+
+  <!-- ==================== ARROWS ==================== -->
+
+  <!-- Browser -> Apache (HTTPS SPA) -->
+  <path d="M 340,128 L 340,152 L 181,152 L 181,224" class="edge"/>
+  <rect x="198" y="142" width="118" height="16" class="lbl-bg"/>
+  <text x="257" y="154" class="lbl-c">HTTPS (загрузка SPA)</text>
+
+  <!-- Browser -> HAProxy (HTTPS :21138) -->
+  <path d="M 455,128 L 455,224" class="edge"/>
+  <rect x="390" y="152" width="132" height="15" class="lbl-bg"/>
+  <text x="456" y="163" class="lbl-c">HTTPS :21138 REST/JSON</text>
+
+  <!-- Browser -> WildFly 1 (HTTPS :21038) routed cleanly on far left -->
+  <path d="M 270,82 L 22,82 L 22,457 L 92,457" class="edge"/>
+  <rect x="4" y="246" width="44" height="44" class="lbl-bg"/>
+  <text x="26" y="260" class="lbl-c">HTTPS</text>
+  <text x="26" y="273" class="lbl-c">:21038</text>
+  <text x="26" y="286" class="lbl-c">REST</text>
+
+  <!-- HAProxy -> Consul (DNS SRV) -->
+  <path d="M 570,266 L 613,266" class="edge-dash"/>
+  <rect x="572" y="248" width="40" height="14" class="lbl-bg"/>
+  <text x="592" y="259" class="lbl-c">SRV</text>
+
+  <!-- HAProxy -> Spring Boot #1 and #2 (clean upper lane y=332) -->
+  <path d="M 430,306 L 430,334 L 478,334 L 478,402" class="edge"/>
+  <path d="M 458,306 L 458,324 L 680,324 L 680,402" class="edge"/>
+  <rect x="488" y="314" width="166" height="15" class="lbl-bg"/>
+  <text x="571" y="325" class="lbl-c">HTTPS roundrobin (:21139 / :21140)</text>
+
+  <!-- WildFly 1 (spacemarine-web) -> Consul (Register :21500, clean middle lane y=360) -->
+  <path d="M 260,392 L 260,360 L 642,360 L 642,308" class="edge-dash"/>
+  <rect x="274" y="351" width="136" height="15" class="lbl-bg"/>
+  <text x="342" y="362" class="lbl-c">Register (:21500, /health)</text>
+
+  <!-- Spring Boot #1 & #2 -> Consul (Discovery / Register, clean lower-right lane y=380) -->
+  <path d="M 556,404 L 556,380 L 760,380 L 760,308" class="edge-dash"/>
+  <path d="M 760,404 L 760,308" class="edge-dash"/>
+  <rect x="700" y="368" width="114" height="15" class="lbl-bg"/>
+  <text x="757" y="379" class="lbl-c">Discovery &amp; Register</text>
+
+  <!-- Spring Boot #1 & #2 -> WildFly 1 (@LoadBalanced HTTPS :21038) -->
+  <path d="M 508,500 L 508,552 L 392,552 L 392,462 L 354,462" class="edge"/>
+  <path d="M 722,500 L 722,552 L 508,552" fill="none" stroke="#222222" stroke-width="1.15"/>
+  <rect x="444" y="562" width="270" height="30" class="lbl-bg"/>
+  <text x="579" y="574" class="lbl-c">@LoadBalanced RestTemplate (HTTPS :21038)</text>
+  <text x="579" y="587" class="lbl-c">client-truststore.p12 (PKCS12, SAN validation)</text>
+
+  <!-- WildFly 1 -> PostgreSQL -->
+  <path d="M 223,616 L 223,689" class="edge"/>
+  <rect x="230" y="643" width="126" height="26" class="lbl-bg"/>
+  <text x="234" y="655" class="lbl">JDBC :5432</text>
+  <text x="234" y="667" class="lbl">java:/PostgresDS</text>
+</svg>
