@@ -1,0 +1,23 @@
+{
+  "datacenter": "itmo-helios",
+  "node_name": "soa-lab3-node",
+  "server": true,
+  "bootstrap_expect": 1,
+  "bind_addr": "127.0.0.1",
+  "client_addr": "0.0.0.0",
+  "ui_config": {
+    "enabled": true
+  },
+  "ports": {
+    "http": 21500,
+    "dns": 21501,
+    "server": 21502,
+    "serf_lan": 21503,
+    "serf_wan": 21504,
+    "grpc": -1,
+    "grpc_tls": -1
+  },
+  "disable_update_check": true,
+  "enable_local_script_checks": false
+}
+

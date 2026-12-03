@@ -1,0 +1,64 @@
+spring:
+  application:
+    name: starship-service
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  cloud:
+    consul:
+      host: ${CONSUL_HOST:127.0.0.1}
+      port: ${CONSUL_PORT:21500}
+      discovery:
+        enabled: true
+        register: ${CONSUL_REGISTER_STARSHIP:true}
+        fail-fast: false
+        service-name: ${spring.application.name}
+        instance-id: ${spring.application.name}-${server.port}
+        prefer-ip-address: true
+        ip-address: ${STARSHIP_HOST:127.0.0.1}
+        hostname: ${STARSHIP_HOST:127.0.0.1}
+        scheme: https
+        tags:
+          - tcp
+          - https
+          - soa-lab3
+        health-check-path: /actuator/health
+        health-check-tls-skip-verify: true
+        health-check-interval: 10s
+        query-passing: true
+
+server:
+  port: ${SERVER_PORT:21139}
+  servlet:
+    context-path: /
+  tomcat:
+    threads:
+      max: 16
+      min-spare: 4
+  ssl:
+    enabled: ${STARSHIP_SSL_ENABLED:true}
+    key-store-type: PKCS12
+    key-store: ${STARSHIP_KEYSTORE:classpath:ssl/starship.keystore.p12}
+    key-store-password: ${STARSHIP_KEYSTORE_PASSWORD:password}
+    key-alias: ${STARSHIP_KEY_ALIAS:wildfly2}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+service1:
+  consul-name: ${SERVICE1_CONSUL_NAME:spacemarine-service}
+  scheme: ${SERVICE1_SCHEME:https}
+
+client:
+  ssl:
+    truststore: ${CLIENT_TRUSTSTORE:classpath:ssl/client-truststore.p12}
+    truststore-password: ${CLIENT_TRUSTSTORE_PASSWORD:password}
+  http:
+    connect-timeout-ms: 3000
+    read-timeout-ms: 5000

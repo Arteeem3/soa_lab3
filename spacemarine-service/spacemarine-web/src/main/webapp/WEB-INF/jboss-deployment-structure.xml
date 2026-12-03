@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jboss-deployment-structure>
+    <deployment>
+        <dependencies>
+            <!-- optional=true allows deploying spacemarine-web on a separate WildFly node for remote EJB lookup -->
+            <module name="deployment.spacemarine-ejb.jar" optional="true" export="true"/>
+        </dependencies>
+    </deployment>
+</jboss-deployment-structure>
